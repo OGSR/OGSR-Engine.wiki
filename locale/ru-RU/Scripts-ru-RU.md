@@ -1,110 +1,4 @@
-### Displaying the scale of the state of objects on their icons in the inventory ###
-Включается в секции `features` параметром `show_inv_item_condition`. Для работы нужно добавить в `inventory_new.xml`:
-```xml
-<condition_progess_bar x="3" y="1" width="29" height="4" horz="1" min="0" max="100" pos="1">
-	<background x="0" y="0" width="30" height="5">
-		<texture r="196" g="18" b="18" a="200">ui_mg_progress_efficiency_full</texture>
-	</background>
-	<progress>
-		<texture>ui_mg_progress_efficiency_full</texture>
-	</progress>
-	<min_color r="107" g="207" b="119"/>
-	<middle_color r="255" g="255" b="118"/>
-	<max_color r="107" g="207" b="119"/>
-</condition_progess_bar>
-
-<cell_item_text x="0" y="0" width="35" height="16" stretch="1">
-	<text x="0" y="0" width="35" height="16" font="letterica16" color="white" align="l" vert_align="t"/>
-</cell_item_text>
-```
-`condition_progess_bar` - это статик полоски состояния.
-
-`cell_item_text` - это статик с числом, кол-во предметов.
-
-Аттрибут `width` у `condition_progess_bar` - не обязательный. Если его нет, то длина полоски будет рассчитана автоматически, на основе ширины ячейки.
-
-Далее dragdrop элементам нужно добавить аттрибут `condition_progress_bar="1"`, который включит показ шкал состояния. По умолчанию будет показываться состояние оружия и брони. Что бы показывалось состояние других предметов, им нужно добавить в секцию:
-```ini
-inv_show_condition = true
-```
-Дополнительно я добавил аттрибуты `cell_sp_x` и `cell_sp_y` для dragdrop элементов. Они задают отступы после иконки предмета по горизонтали и вертикали. Для dragdrop_bag использовать не имеет смысла, т.к. несколько неожиданный результат будет для предметов, которые занимают больше одной ячейки в любую сторону. Отступ-то расчитывается для одной ячейки и если их больше, то и отступ будет больше. Т.е. если предмет три ячейки в высоту, то вертикальный отступ у него будет утроенный. А вот для пояса, к примеру, вполне можно использовать.
-
-Прогрессбары состояния предметов анимированные. При открытии инвентаря они плавно увеличиваются до своих значений. Отключить анимации можно через аттрибут `animated="0"`.
-
-Примеры использования всего этого можно посмотреть [**здесь**](https://github.com/dsh2dsh/op2ogse/commit/af31c225cfc260db354f394eaa1b91adef271eed#diff-e4ed284bd892c77d6020a2e29f4409ba)
-
-### New options for assigning icons for items ###
-* Возможность разделения `ui_icon_equipment.dds` на разные полотна.
-Параметр `icon_group`, в секции предмета, задаёт, с какого полотна брать иконку. Если значение параметра `0`, а так оно по умолчанию, то используется стандартная текстура `ui_icon_equipment.dds`. Если значение больше нуля, например
-```ini
-icon_group = 1
-```
-то будет использоваться `ui_icon_equipment_1.dds`, т.е. к имени стандартной текстуры прибавляется `_число`.
-* Поддержка `icon_name` в секции предмета. Например:
-```ini
-[vodka]
-icon_name = ui_icon_vodka
-```
-В этом случае иконка водки будет браться не с полотна по координатам `inv_grid_x` и `inv_grid_y`, а будет использована текстура `ui_icon_vodka`, которая должна быть описана в одном из xml описания текстур, вот так, например:
-```xml
-<ui_texture>
-    <file_name>ui\ui_icons_items</file_name>
-    <texture id="ui_icon_vodka" x="0" y="200" width="500" height="200" />
-    ...
-</ui_texture>
-```
-
-### Accelerators to the answers in the dialogs ###
-* **Каждой фразе назначается акселлератор от 1 до 0.** Т.е. если нажать соотв. кнопку - будет выбрана соответствующая фраза. Что бы эти номера показывались перед фразами, нужно включить опцию `show_dialog_numbers` в секции `features`, т.к. для этого требуется дополнительный статик `"num_text"` в `talk.xml`, как в ЗП. Вот рабочий пример:
-```xml
-<question_item x="0" y="0" width="527" height="20" min_height="13">
-	<num_text x="0" y="0" width="8" height="20">
-		<text font="letterica18" r="255" g="232" b="208" align="l" />
-	</num_text>
-	<content_text x="15" y="0" width="512" height="20">
-	<text font="letterica18" r="255" g="232" b="208" align="l" complex_mode="1"/>
-	<text_color>
-		<t r="231" g="168" b="12"/> <e r="255" g="232" b="208"/> <h r="255" g="255" b="255"/>
-	</text_color>
-	
-	</content_text>
-</question_item>
-```
-* **Добавил скриптовым кнопкам метод `SetAccelerator( dik, idx )`** Позволяет из скрипта назначить кнопке клавишу, при нажатии которой она должна сработать. Тоже самое, что и атрибут `"accel"` в xml конфиге.
-
-* **Добавил для скриптов возможность получить `CUIButton` из `CUIWindow`** Позволяет делать например вот так:
-```lua
--- В данном случае, кнопке выхода из инвентаря назначается акселератор.
-local wnd      = level.get_inventory_wnd()
-local btn_exit = wnd:FindChild( "exit_button" )
-if btn_exit then
-  local btn = btn_exit:GetButton()
-  if btn then
-    btn:SetAccelerator( k_inv_open )
-  end
-end
-```
-
-### Callback `level_changer_action` for actor ###
-Вызывается перед тем, как будет показан диалог подтверждения перехода на другую локацию. Можно использовать для того, что бы поменять этот самый диалог. Например:
-```lua
--- Здесь в подтверждение добавляется имя локации, на которую переходим.
-function actor_binder:level_changer_action( obj, wnd )
-  local sobj = obj:get_alife_object()
-  local lc   = sobj:get_level_changer()
-  local dest_vertex = lc.dest_game_vertex_id
-  local dest_lname  = alife():level_name(
-    game_graph():vertex( dest_vertex ):level_id()
-  )
-  local msg_text_wnd = wnd:FindChild( "message_box_change_level:message_text" )
-  msg_text_wnd:GetCUIStatic():SetText(
-    game.translate_string( dest_lname ) .. ": "
-    .. game.translate_string( "level_changer_invitation" )
-  )
-end
-```
-
-### `CAnomalyDetector` ###
+# `CAnomalyDetector`
 * **Перенес anomaly_detector из `CBaseMonster` в `CCustomMonster`**,
 что бы его можно было использовать не только для мутантов, но и для сталкеров тоже.
 Если кто не знает, это движковый обход аномалий. По умолчанию используется только для мутантов в состоянии покоя.
@@ -123,8 +17,7 @@ anomaly_detector:deactivate()
 * **Добавил `CAnomalyDetector::remove_all_restrictions()`** Что бы можно было заставить его удалить все ограничения немедленно.
 * **Добавил `CAnomalyDetector::remove_restriction( anom_id )`** Для удаления информации только об одной аномалии.
 * **Добавил возможность задать обход аномалий, созданных активацией артефактов**
-
-Это определяется четверым параметром в секции `[artefact_spawn_zones]`. Если его нет, то ничего не меняется. Пример:
+Это определяется четвертым параметром в секции `[artefact_spawn_zones]`. Если его нет, то ничего не меняется. Пример:
 ```ini
 ; Артефакты, которые при активизации создают аномальные зоны
 ; формат: {секция_артефакта} = {секция_зоны}, radius, power[, eDefaultRestrictorTypeNone]
@@ -148,7 +41,7 @@ Anomaly_Detect_Ignore = zone_radioactive
 ```
 то этот моб не будет обходить радиоактивные зоны. Несколько clsid задаются через запятую.
 
-### Dynamically generated paths ###
+# Динамические пути
 * **Экспортировал для скриптов `CPatrolPoint` и `CPatrolPath`**
 ```lua
 -- Создали путь с одной точкой, совпадающей с позицией актора. Метод add_point() возвращает CPatrolPoint,
@@ -203,8 +96,8 @@ log3( "dsh: level_vertex_id = %s", path:level_vertex_id( 0 ) )
 level.patrol_path_remove( "test_path" )
 ```
 
-### Recovery of the artifact birth function when an anomaly is triggered ###
-**Д﻿оба﻿влены варианты спавна:**
+# Вырождение артефакта при активации аномалии
+**Добавлены варианты спавна:**
 * При смерти существа внутри аномалии
 * При разрыве тела в мясорубке (вот это в движке включено по умолчанию, даже конфиги править не надо)
 
@@ -224,7 +117,7 @@ birth_on_dead = true ; возможность рождения при сраба
 ```
 Взято [отсюда](https://www.amk-team.ru/forum/topic/13383-soc-melkie-pravki-dvizhka/#comment-1032423).
 
-### `level.add_call(...)` ###
+# `level.add_call(...)`
 * **`level.add_call(...)` теперь возвращает управляющий объект, у которого есть метод `:set_pause( ms )`**. После использования этого метода, функция, заданная в `add_call(...)`, будет вызвана через `ms` миллисекунд. Вот простейший пример:
 ```lua
 level.add_call(
@@ -259,15 +152,15 @@ lcall = level.add_call(
 condition
 ```
 с частотой раз в секунду.
-* **Окончательно починил `level.remove_call(...)`**
+* **Окончательно починен `level.remove_call(...)`**
 Теперь его можно спокойно использовать даже из обработчика, добавленного через `level.add_call(...)`. Обработчики этим вызовом не удаляются, а помечаются, как удаленные. Удалены они уже будут в цикле обработки, в `update()`.
-* **Заодно починил `level.add_call(...)` вида**
+* **Заодно починен `level.add_call(...)` вида**
 ```lua
 level.add_call( self, self.condition, self.action )
 ```
 т.е. используемые для объекта. `level.remove_call(...)` тоже работает с этой формой. `level.remove_calls_for_object(...)` тоже работает правильно.
 
-### `SCRIPT_VARS_STORAGE` ###
+# Хранилище скриптовых переменных (SCRIPT_VARS_STORAGE)
 Как использовать? Вот так вот:
 ```lua
 local xvars = get_stored_vars()
@@ -290,38 +183,9 @@ local t = xvars.test( true )
 ```
 т.е. передать аргумент.
 
-### `CUIScriptWnd:ClearCallbacks()` ###
-Каждый вызов `AddCallback()` добавляет элемент в `m_callbacks`. Этот элемент хранит в себе ссылку на функцию и переданный `self`. Вся оконная система построена таким образом, что созданное окно нигде принудительно не удаляется. Эта система вообще не рассчитана на то, что окна будут удаляться. Она спроектирована так, что окна будут создаваться один раз и потом только показываться и скрываться. Ну так вот, когда создаются скриптовые окна и в них вызываются `AddCallback(...)`, то в элементах `m_callbacks` хранятся ссылки на эти скриптовые окна. Так как принудительно окна никто не удаляется, то можно было бы подумать, что их должен удалить уборщик после закрытия окна. Но он этого сделать не может, так как в них, в `m_callbacks`, хранятся ссылки на них же. Получаем утечку памяти. Мало того, каждое такое "потерянное" окно замедляет создание новых. Что бы всего этого избежать, нужно использовать метод `ClearCallbacks()`, который почистит элементы
-списка `m_callbacks` и уберет оттуда ссылки на окна. После такой чистки уборщик мусора сможет удалить закрытые окна
-и освободить память.
-
-### Regular Expression Processing in Trade Lists ###
-Сначала ищется имя секции, как и раньше. Если не найдено, то проверяются регулярные выражения по очереди. Первое совпавшее
-используется. Регулярными выражениями считается все, что начинается на `/` и заканчивается `/`. Например
-```ini
-/^wpn_/
-```
-в секции покупки означает, что непись не будет покупать предметы, имя секции которых начинается на `wpn_`. Или
-```ini
-/^wpn_/ = 0.5, 0.8
-```
-в той же секции означает, что предметы, имя секции которых начинается на `wpn_`, будут покупать с коэффициентами 0.5, 0.8. И т.д.
-
-* Добавил в списки торговли минимальное состояние, при котором предмет будет покупаться
-
-Это третий параметр. Если его нет, то будет по умолчанию, т.е. 0, т.е. предмет будет покупать в любом состоянии. Например:
-```ini
-/^wpn_/ = 0.5, 0.8, 0.3
-```
-Все оружие будет покупаться с коэффициентом от 0.5 до 0.8, если его состояние не меньше 0.3. В противном случае он покупаться не будет. Будет закрашено красным цветом.
-
-При отсутствии этого параметра ничего не меняется.
-
-### Callbacks `zone_enter` and` zone_exit` for space_restrictors ###
-По сути, в `CSpaceRestrictor` я добавил функциональность `CScriptZone`.
-
-Мне это нужно только для рестрикторов с логикой, которые на апдейте работают. Поэтому по умолчанию, все рестрикторы не выполняют код, который нужен для работы этих коллбеков. Тем более, что рестрикторы такая штука, довольно активно используемая в дебрях движка, что я не уверен, что включение этих коллбеков по умолчанию не сделает
-хуже. Итак, что бы активировать эти коллбеки, нужно сделать следующее.
+### Коллбэки `zone_enter` и ` zone_exit` для рестрикторов ###
+По сути, в `CSpaceRestrictor` была добавлена функциональность `CScriptZone`.
+Это нужно только для рестрикторов с логикой, которые на апдейте работают. Поэтому по умолчанию, все рестрикторы не выполняют код, который нужен для работы этих коллбеков. Тем более, что рестрикторы такая штука, довольно активно используемая в дебрях движка, не уверены, что включение этих коллбеков по умолчанию не сделает хуже. Чтобы активировать эти коллбеки, нужно сделать следующее.
 Это пример из скриптового биндера рестрикторов, в `net_spawn()`:
 ```lua
 self.object:set_callback( callback.zone_enter, self.on_enter, self )
@@ -340,7 +204,7 @@ end
 
 Для оптимизации и опять же, с точки зрения рестрикторов с логикой, коллбеки вызываются только для живых существ. Ведь в логике, как правило, используются `on_actor_inside` и `on_npc_in_zone` или как оно там, в общем, проверяется попадание в рестриктор актора или мобов. Так чего лишний раз дергать коллбеки из-за какой-нибудь лампочки, которая находится в рестрикторе. Если и когда понадобится, можно сделать это настраиваемым.
 
-Я добавил еще несколько скриптовых методов:
+Добавлено еще несколько скриптовых методов:
 ```lua
 schedule_unregister() -- отключает код, который скажем так, сканирует периметр рестриктора. Метод обратный schedule_register().
 
@@ -348,9 +212,9 @@ is_scheduled() -- возвращает статус этого сканиров�
 
 active_contact( id ) -- возвращает, если объект с переданным id находится внутри рестриктора.
 ```
-Все это, повторюсь, работает только если сканирование было включено через `schedule_register()`.
+Все это, работает только если сканирование было включено через `schedule_register()`.
 
-### Work with textures (search, replace) ###
+# Работа с текстурами (поиск, замена)
 Пример скрипта для использования:
 ```lua
 log1("texture_find test for name: act\\act_arm_perchatka_cs")
@@ -373,239 +237,7 @@ if t1 then
 end
 ```
 
-### Displaying effects that act on an actor in an `outfit_info` in inventory ###
-Для включения нужно добавить в конфиги инвентаря:
-```
-gamedata/config/ui/inventory_new.xml
-gamedata/config/ui/inventory_new_16.xml
-```
-в секцию `outfit_info` новые ноды:
-```xml
-<static_health_restore_speed x="0" y="0" width="180" height="19" complex_mode="1">
-	<texture>ui_inv_icon_health_restore_speed</texture>
-	<text font="letterica16" x="17" y="0" color="ui_clr_1"/>
-</static_health_restore_speed>
-<static_satiety_restore_speed x="0" y="0" width="180" height="19" complex_mode="1">
-	<texture>ui_inv_icon_satiety_restore_speed</texture>
-	<text font="letterica16" x="17" y="0" color="ui_clr_1"/>
-</static_satiety_restore_speed>
-<static_power_restore_speed x="0" y="0" width="180" height="19" complex_mode="1">
-	<texture>ui_inv_icon_power_restore_speed</texture>
-	<text font="letterica16" x="17" y="0" color="ui_clr_1"/>
-</static_power_restore_speed>
-<static_bleeding_restore_speed x="0" y="0" width="180" height="19" complex_mode="1">
-	<texture>ui_inv_icon_bleeding_restore_speed</texture>
-	<text font="letterica16" x="17" y="0" color="ui_clr_1"/>
-</static_bleeding_restore_speed>
-<static_radiation_restore_speed x="0" y="0" width="180" height="19" complex_mode="1">
-	<texture>ui_inv_icon_radiation_restore_speed</texture>
-	<text font="letterica16" x="17" y="0" color="ui_clr_1"/>
-</static_radiation_restore_speed>
-<static_psy_health_restore_speed x="0" y="0" width="180" height="19" complex_mode="1">
-	<texture>ui_inv_icon_telepatic_immunity</texture>
-	<text font="letterica16" x="17" y="0" color="ui_clr_1"/>
-</static_psy_health_restore_speed>
-```
-Пример можно взять из файлов:
-```
-gamedata/config/ui/af_params.xml
-gamedata/config/ui/af_params_16.xml
-```
-
-### New properties for artifacts ###
-* Увеличение переносимого веса. Настраивается так же, как и для брони, параметрами:
-```ini
-additional_inventory_weight  = 11
-additional_inventory_weight2 = 11
-```
-Для отображения доп. веса в свойствах артефактов нужно добавить в `af_params.xml`, `af_params_16.xml` что-нибудь вроде:
-```xml
-<static_additional_inventory_weight width="257" height="20" complex_mode="1">
-	<texture>ui_inv_icon_additional_inventory_weight</texture>
-	<text font="letterica16" x="17" y="0"/>
-</static_additional_inventory_weight>
-
-<static_additional_inventory_weight2 width="257" height="20" complex_mode="1">
-	<texture>ui_inv_icon_additional_inventory_weight2</texture>
-	<text font="letterica16" x="17" y="0"/>
-</static_additional_inventory_weight2>
-```
-Если `additional_inventory_weight` и `additional_inventory_weight2` одинаковые, то отображается только `additional_inventory_weight2`. Напоминаю, что в движке перепутан смысл `additional_inventory_weight` и `additional_inventory_weight2`. `additional_inventory_weight` - это вес, до достижения которого еще можно двигаться, а `additional_inventory_weight2` - это максимальный переносимый вес, после достижения которого начинается перегруз и применяются другие коэффициенты при расчете выносливости. Т.е. `additional_inventory_weight` всегда должен быть
-равен или больше `additional_inventory_weight2` и указывать нужно оба.
-
-* Сытость. Включается опцией `af_satiety` в секции `[features]`. Включает обработку `satiety_restore_speed` в секции артефакта.
-
-* Пси-здоровье. Включается опцией `af_psy_health` в секции `[features]`. Включает обработку `psy_health_restore_speed` в секции артефакта. При включении надо не забыть добавить статик для его отображения в `af_params.xml`, `af_params_16.xml`:
-```xml
-<static_psy_health_restore_speed width="257" height="20" complex_mode="1">
-	<texture>ui_inv_icon_telepatic_immunity</texture>
-	<text font="letterica16" x="17" y="0"/>
-</static_psy_health_restore_speed>
-```
-
-* Опция `objects_radioactive` в секции `[features]` включает инвентарную радиоактивность и пси. Т.е. все предметы **в инвентаре**, у которых положительный `radiation_restore_speed` или отрицательный `psy_health_restore_speed` (если включен `af_psy_health`), увеличивают радиацию или уменьшают пси-здоровье.
-
-* Опция `af_zero_condition` в секции `[features]` ограничивает обработку артефактов так, что обрабатываются только артефакты, у которых состояние больше нуля. Полностью испорченные артефакты игнорируются.
-
-* Опция `af_radiation_immunity_mod` в секции `[features]` включает режим, в котором артефакты с `radiation_immunity` > `1` будут соответствующим образом усиливать радиацию от других артефактов. Т.е. красные 20% усилят радиацию других артефактов на 20%.
-
-* Добавлен каллбек для актора `update_artefacts_on_belt`, который вызывается сразу после обработки артефактов на поясе и ему передается кол-во секунд, которое использовалось при учете артефактов.
-
-* Добавлен метод `get_actor_obj():UpdateArtefactsOnBelt()`, который можно вызывать из цикла сна, что бы учесть влияние артефактов на поясе. Этот же вызов приведет в вызову вышеописанного коллбека.
-
-### Dialog Extensions ###
-* Force reload режим, будет вызывать `init_func` при каждом открытии окна диалога. Позволяет перестраивать граф целиком.
-Работает только если c `init_func` (и соответственно нету `phrase_list`) в xml:
-
-XML: `force_reload="1"`
-
-LUA: `dlg.SetForceReload(true)`
-
-* Для фраз установка текста через скрипты:
-
-XML: `<script_text>dialog_manager.create_bye_phrase</script_text>`
-
-LUA: `phrase_script:SetScriptText("travel_manager.squad_action_description")`
-
-Параметры такие же как для `action\predicate`.
-
-* Новые скриптовые методы для построения диалогов через `init_func`:
-```lua
-dlg.SetPriority(123)      -- изменить приоритет диалога
-dlg.SetCaption("test")    -- изменить заголовок
-dlg.SetForceReload(false) -- изменить флаг force_reload (перестать обновлять диалог после какого то уловия)
-dlg.GetPhrase("PhraseId") -- получить фразу по id
-dlg.GetPhraseScript()     -- доступ к CPhraseScript самого диалога. (работают только методы AddPrecondition/AddHasInfo/AddDontHasInfo)
-
-phrase.GetText()    -- получить текст фразы
-phrase.SetText(str) -- изменить текст фразы
-```
-* Поддержка передачи аргументов в функции, вызываемые из диалогов, например:
-```xml
-<precondition>my_script.test_func(123, true, nil, ...)</precondition>
-<action>my_script.test_func(123, true, nil, ...)</action>
-```
-Если указать в конце переменное кол-во аргументов `...` , то туда будут переданы стандартные аргументы, типа `pSpeakerGO1->lua_game_object(), pSpeakerGO2->lua_game_object(), dialog_id, phrase_id`.
-
-### The ability to reload the changed game tasks ###
-Выданные задания сохраняются в сейве и сохраняются полностью: текст, поршни, функции и т.д. Поэтому, изменение соотв. `<game_task/>` на уже выданное задание не повлияет. Для того, что бы повлияло, я добавил два аттрибута. Это `version` и `objectives_version`. По умолчанию оба равны 0. При увеличении `version`, например
-```xml
-<game_task id="shax_plennik" prio="0" version="1">
-</game_task>
-```
-параметры задания из сейва будут проигнорированы, за исключением времени выдачи и т.п, а так же состояний `<objective/>`. Т.е. те подзадания, которые уже были выполнены, так и остануться выполненными. Если дополнительно к `version` увеличить `objectives_version`, например
-```xml
-<game_task id="shax_plennik" prio="0" version="1" objectives_version="1">
-</game_task>
-```
-то сохраненное состояние подзаданий использоваться не будет. Такие имеет смысл делать в том случае, если в конфиге меняется кол-во подзаданий или их смысл.
-#### Обращаю внимание. Это не флаги. Это номера версий и они должны монотонно увеличиваться. ####
-
-### Multiline text input via `CUIEditBoxEx` ###
-Параметры точно такие же как и у `CUIEditBox` (xml и lua). Но можно указывать высоту больше одной строки, тогда текст будет автоматически переноситься на новую строчку.
-
-Пример: https://www.youtube.com/watch?v=HNksw-86L_8
-
-Для создания `CUIEditBoxEx` подходит точно такой же код как и для обычного `CUIEditBox`. Но текстура для подложки должна быть в формате для диалогов или рамок. То есть, должно быть 8 частей для рамки + сама подложка. Пример текстуры из ванильной игры: `ui_stroketextbox`.
-
-_Создание:_
-
-**Через lua:**
-```lua
-local edit_box1 = CUIEditBoxEx()
-
-edit_box1:SetAutoDelete(true)
-edit_box1:Init(120, 200, 43, 90) -- 90 - высота, желательно что то кратное высоте шрифта
-edit_box1:InitTexture("ui_stroketextbox")
-edit_box1:SetFont(GetFontLetterica18Russian())
-
-self:AttachChild(edit_box1)
-```
-**Через xml:**
-```xml
-<edit_box x="120" y="200" width="43" height="90">
-	<texture>ui_stroketextbox</texture>
-	<text font="letterica18" a="255" r="200" g="255" b="200"/>
-</edit_box>
-```
-lua часть: 
-```lua
-local edit_box = xml:InitEditBoxEx("main_dialog:edit_box", dialog)
-```
-Для демонстрации много строчный ввод текста добавлен в окно пользовательских меток в ПДА.
-
-
-### Thirst ###
-По сути жажда - это ещё один параметр и ресурс для ГГ на ровне с голодом. Примерный план адаптации для мода:
-* Включить фичу в главном конфиге движка:
-```ini
-[features]
-actor_thirst = true
-```
-* Добавить в `actor.ltx`:
-```ini
-[actor_condition]
-thirst_v		= 0.01 ;скорость увеличания жажды
-thirst_power_v		= 0.2  ;скорость потери сил когда уровень жажды ниже чем thirst_light_limit
-thirst_health_v		= 0.01 ;скорость восстановления или потери здоровья в зависимости от жажды
-thirst_light_limit	= 0.5 
-thirst_critical_limit	= 0.3
-```
-* Добавить в `maingame.xml` (и `maingame_16.xml`):
-```xml
-<thirst_static x="000" y="000" width="0" height="0" stretch="1">
-	<texture></texture>
-</thirst_static>
-```
-* Добавить в `system.ltx`:
-```ini
-[main_ingame_indicators_thresholds]
-thirst  = 0.5,0.6,0.7,0.8,0.9
-[tutorial_conditions_thresholds]
-thirst  = 0.6
-```
-* Добавить в `_g.script`:
-```lua
-function on_actor_thirst() --Туториал на жажду
-end
-```
-* Так же, добавить в конфиг одному или нескольким съедаемым предметам:
-```ini
-eat_thirst = 1 ;значение утоления жажды
-```
-* Для артефактов и костюмов так же добавлена обработка `thirst_restore_speed`.
-
-**Включать/выключать жажду можно в любой момент. Сохранения будут совместимые. При отключении просто не будет обрабатываться действие на ГГ и индикаторы на худе, но все скриптовые методы и параметры предметов будут доступны.**
-
-
-### Support CoP-style detectors ###
-Простой и средний детекторы полностью работают как в ЗП, для элитного детектора работает ЗП-стайл вывод UI на экран с настройками в `ui_detector_artefact.xml`.
-Так же оставлена совместимость с OGSE-стайл системой когда экрану элитного детектора назначается шейдер `models_detector_3`, и показом артефактов/аномалий/квестовых штук управляют скрипты. Лимит показываемых объектов там повышен с 8 до 24.
-
-Старый класс детекторов без худа переименован в `CCustomDetectorSHOC`, они будут работать как раньше без изменений.
-
-Добавлена возможность детектировать все артефакты добавив в конфиг детектора:
-```ini
-af_class_all = true
-af_sound_all_ = detectors\art_beep1
-af_freq_all = 0.05, 2
-```
-
-Добавил для скриптов проверку `get_actor_obj():IsDetectorActive()` - так можно проверять, находится ли детектор в руках актора в данный момент.
-
-Артефактам в конфиг добавились параметры `af_rank`, `can_be_controlled`, `det_show_particles`, `det_hide_particles`, `particles_bone`, `det_show_snd`, `det_hide_snd` из ЗП. Я так понимаю для того чтобы можно было делать арты невидимыми (не тестировалось)
-
-Детектор можно держать в руках месте с болтом, ножом или предметом которому прописан первый слот (пистолетный).
-
-
-### New UI setting method (not tested) ###
-* Добавлены инструменты для настройки UI в пикселах на мониторе конечного юзера, а не в координатной системе 1024х768. Это нужно что бы можно было избежать растянутого UI на широких мониторах, например ( [**#378**](https://github.com/OGSR/OGSR-Engine/issues/378) ).
-При включении атрибута `as_is="1"` в конфиге, GUI элементы будут читать координаты в пикселах конечного монитора, а не в сетке 1024х768 как было в ванили. Поэтому размеры и координаты в GUI-конфигах придется править, чтобы выглядело нормально и влезало в экран. Скорее всего придется поэкспериментировать. Но зато когда правкой конфигов удастся получить хороший результат, этот результат будет таким же хорошим для всех мониторов.
-* Для drag-drop элементов так же добавлен атрибут `as_is`, чтобы иконки инвентаря сохраняли правильные пропорции при любом отношении сторон экрана.
-* Так же для drag-drop элементов добавлен атрибут `autocalc` (0 or 1) управляющий автокалькуляцией размера и количества ячеек. Иконки инвентаря авто-масштабируются в сторону уменьшения, если это необходимо для того чтобы в драгдроп-лист вместилось то число ячеек, что указано в его конфиге. Драгдроп-лист до-заполняется дополнительными ячейками в ширину или высоту, до полного заполнения, если после применения вышеописанных манипуляций в нем осталось свободное место. Размер ячеек регулируется новым атрибутом `cell_size` (по умолчанию 50), старые атрибуты `cell_width`, `cell_height` не используются.
-
-
-### Demo_Record ###
+# demo_record
 * Добавлено скриптовое управление `demo_record`:
 ```lua
 level.demo_record_start()
@@ -626,84 +258,43 @@ level.demo_record_set_position(position)
 
 level.demo_record_set_direct_input(true/false) -- управление прямым вводом
 ```
-Так же поправлено управление игрой в режиме `demo_record`. Включается на `*` (звездочку `DIK_MULTIPLY`)
+Также поправлено управление игрой в режиме `demo_record`. Включается на `*` (звездочку `DIK_MULTIPLY`)
 * Эффекты ppe теперь должны отображаться в режиме от 3 лица. Так же добавлена команда `g_effects_on_demorecord` что б эффекты были и в режиме `demo_record`.
 
-
-
-### SSS Interactive Grass for Anomalies ####
-```ini
-;Холодец
-bend_grass_blowout = true
-bend_grass_blowout_speed = 3.0
-bend_grass_blowout_radius = 3.0
-;----------------------------------
-;Воронка
-bend_grass_idle_anim = 3
-bend_grass_idle_radius = 4.0
-bend_grass_idle_str = 2.0
-bend_grass_idle_speed = 1.5
-
-bend_grass_whenactive_str = 3.0
-bend_grass_whenactive_speed = 3.0
-
-bend_grass_blowout = true
-bend_grass_blowout_duration = 2500
-bend_grass_blowout_speed = 6.0
-bend_grass_blowout_radius = 20.0
-;----------------------------------
-;Карусель
-bend_grass_idle_anim = 2
-bend_grass_idle_radius = 4.0
-bend_grass_idle_speed = 1.3
-
-bend_grass_whenactive_anim = 3
-bend_grass_whenactive_str = 3.5
-bend_grass_whenactive_speed = 4.5
-
-bend_grass_blowout = true
-bend_grass_blowout_duration = 5500
-bend_grass_blowout_speed = 5.0
-bend_grass_blowout_radius = 20.0
-;----------------------------------
-;Трамплин
-bend_grass_idle_anim = 3
-bend_grass_idle_radius = 4.0
-bend_grass_idle_str = 2.0
-bend_grass_idle_speed = 1.5
-
-bend_grass_whenactive_str = 3.0
-bend_grass_whenactive_speed = 3.0
-
-bend_grass_blowout = true
-bend_grass_blowout_duration = 2500
-bend_grass_blowout_speed = 6.0
-bend_grass_blowout_radius = 20.0
-;----------------------------------
-;Электра
-bend_grass_blowout = true
-bend_grass_blowout_speed = 4.0
-bend_grass_blowout_radius = 5.0
-;----------------------------------
-;Жарка
-bend_grass_idle_radius = 3.5
-
-bend_grass_whenactive_anim = 4
-bend_grass_whenactive_str = 2.0
-bend_grass_whenactive_speed = 3.5
-
-bend_grass_blowout = true
-bend_grass_blowout_duration = 2500
-bend_grass_blowout_speed = 3.0
-bend_grass_blowout_radius = 5.0
+# Проверка нажатия клавиши
+```lua
+key_state(DIK_Keys.DIK_RETURN)
 ```
 
-
-
-
-### Other script export extensions added to OGSR ###
-**Большая часть методов, перенесённых из X-Ray Engine by Alpet & KD, здесь не задокументирована. Смысла в переносе описания сотен скриптовых методов оттуда на самом деле нет никакого, т.к. настолько гигантский readme всё равно никто читать не будет. Щас все всё в исходниках смотрят, в основном.**
+# IReader, IWriter
+Были починены и экспортированы классы IReader и IWriter, которые используются для чтения и записи бинарных файлов.
 ```lua
+-- Чтение бинарного файла
+local file = getFS():r_open(file_path)
+file:open_chunk(0)
+local value1 = file:r_u32()
+local value2 = file:r_stringZ()
+file:close_chunk()
+getFS():r_close(file)
+
+-- Запись бинарного файла
+local file = getFS():w_open(file_path)
+file:open_chunk(0)
+file:w_u32(value1)
+file:w_stringZ(value2)
+file:close_chunk()
+getFS():w_close(file)
+```
+
+# Прочее
+* Добавлены скриптовые экспорты из **X-Ray Extensions**. Документировать их здесь смысла нет, ибо их слишком много. Лучше смотреть все экспорты либо в исходниках, либо в [**lua_help**](https://github.com/OGSR/OGSR-Engine/wiki/lua_help).
+* Другие экспорты, добавленные в OGSR Engine:
+```lua
+
+-- Блокировка нажатия клавиш
+level.block_action(key_bindings.kTORCH)
+level.unblock_action(key_bindings.kTORCH)
+
 --Флажок у мобов для включения невидимости для аномалий
 obj:get_custom_monster().visible_for_zones = false --аномалии не будут будут срабатывать, если этот моб попадет в них.
 
@@ -1002,13 +593,7 @@ sobj.angle, sobj.position --Свойства доступны для чтени�
 
 level.get_current_ray_query() -- Получить текущий худовый рейтрейс. Может использоваться для получения подробной информации об объекте/статике, на которую смотрит актер.
 
-level.set_blender_mode_main(mode) -- Устанавливает режим рендеринга изображения в 3D прицеле, где mode должно быть:
-0 -- Обычный режим
-1 -- Режим ПНВ
-2 -- Режим тепловизора (в новых рендерах не работает, скорее всего в будущем сделаю для него ещё один режим ПНВ, другой)
-
 obj:get_weapon().scope_lense_fov_factor -- для скриптовой настройки увеличения в 3D прицелах.
-obj:get_weapon():second_vp_enabled() -- проверка что 3Д прицел включен и доступен для активации
 
 -----------------------------------------------------------------------------
 level.iterate_vertices_inside( P, R, partially_inside, func ) -- Вызывает func( lvid ) для каждого вертекса, который находится внутри радиуса R от позиции P. parṫtially_inside указывает, что вертексы могут быть частично внутри радиуса. Если false, то будут взяты только те вертексы, который целиком находятся внутри.
@@ -1047,7 +632,7 @@ end
 --[=[
 throw_target() -- возвращает true/false, которое показывает результат проверки, т.е. долетит граната до позиции или столкнется с препятствием раньше. Метод может иметь следующий вид:
 
-thow_target( pos, obj )
+throw_target( pos, obj )
 throw_target( pos, level_vertex_id, obj )
 
 pos - позиция куда бросать гранату
@@ -1110,7 +695,7 @@ end
 
 -- Проверки могут пригодиться для того, что бы в net_destroy\on_unregister можно было проверить, объект ли это удаляется или же это уровень выгружается:
 alife():is_unloading() -- bool когда выгружаются серверные объекты
-level.is_removing_objects() -- bool когда выгружаются клиенские объекты
+level.is_removing_objects() -- bool когда выгружаются клиентские объекты
 
 npc:see_right_now( obj ) -- bool Аналогично npc:see( obj ), что проверяет, виден этот объект прямо сейчас или нет. see() проверяет наличие obj в визуальной памяти.
 
@@ -1230,5 +815,4 @@ function is_actor_looking_to_pos( pos, radius )
 end
 --К примеру проверка, смотрит ли актор в область с радиусом 0.5 от object:position()
 local looking = is_actor_looking_to_pos( object:position(), 0.5 )
-
 ```

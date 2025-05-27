@@ -1,29 +1,22 @@
-### xrCompress включён в релизы движка начиная с версии 2.1.* ###
-
-Исправленная и улучшенная версия оригинального компрессора.
-
-Запуск упаковки через батник вида:
-```cmd
-xrCompress "gamedata" -ltx xrCompress_Cfg.ltx -filename gamedata.db_base_configs
+### xrCompress is included in engine releases since version 2.1.* ###
+Fixed and improved version of the original compressor.
+Starts packaging via a bat file of the form:
+```bat
+xrCompress “gamedata” -ltx xrCompress_Cfg.ltx -filename gamedata.db_base_configs
 ```
-Первый параметр - имя папки, содержимое которой надо упаковать.
-
-Команды:
+The first parameter is the name of the folder whose contents are to be packed.
+Commands:
+```ini
+-ltx ; path to the configuration file. It is important, it will not run without it.
+-filename ; name of the archive to be created by the compressor (WITHOUT SPACES!)
+-xdb ; packing archives in .xdb format.
+-WW ; packing archives in WorldWide format.
+-fast ; fast packing, small compression.
+-store ; packing all files without compression. Fastest mode.
+-max_size 50 ; maximum size of created archive in MB. In this example - 50 mb. By default, the compressor has a limit of ~1900 MB.
 ```
--ltx         : путь до файла конфигурации. Он важен, без него не запустится.
--filename    : имя архива, который будет создан компрессором (БЕЗ ПРОБЕЛОВ!)
--xdb         : упаковка архивов в .xdb формат.
--WW          : упаковка архивов в WorldWide формат.
--fast        : быстрая упаковка, небольшое сжатие.
--store       : упаковка всех файлов без сжатия. Самый быстрый режим.
--max_size 50 : максимальный размер создаваемого архива в МБ. В данном примере - 50 мб. По умолчанию в компрессоре установлено ограничение ~1900 МБ.
-```
-Большие объёмы данных, естественно, разбиваются автоматически.
-
-Настройки игнорируемых файлов и тд. находятся в `xrCompress_Cfg.ltx`.
-
-Отключено сжатие файлов `*.geom`, `*.geomx`, `*.ogm` и прочие нюансы учтены.
-
-Архивы `gamedata.db_pack_#0`, `gamedata.db_pack_#1`, ... и тд. создадутся в папке `!Ready\`.
-
-Логи компрессора создадутся в папке `logs\`.
+* Large amounts of data are naturally split automatically.
+* Settings for ignored files, etc. are in `xrCompress_Cfg.ltx`.
+* Compression of `*.geom`, `*.geomx`, `*.ogm` files is disabled and other nuances are taken into account.
+* Archives `gamedata.db_pack_#0`, `gamedata.db_pack_#1`, ... etc. will be created in the `!Ready\` folder.
+* Compressor logs will be created in the `logs\` folder.
