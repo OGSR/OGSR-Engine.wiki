@@ -1,4 +1,5 @@
-### xrCompress is included in engine releases since version 2.1.* ###
+### xrCompress is included in engine releases since version `2.1.*` up to version [`3.432`](https://github.com/OGSR/OGSR-Engine/releases/tag/3.431). Since version [`3.441`](https://github.com/OGSR/OGSR-Engine/releases/tag/3.441) support for archives in a new format has been added, so xrCompress has been cut as unnecessary. ###
+
 Fixed and improved version of the original compressor.
 Starts packaging via a bat file of the form:
 ```bat
