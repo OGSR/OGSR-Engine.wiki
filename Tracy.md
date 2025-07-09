@@ -10,7 +10,7 @@ Tracy supports profiling CPU, GPU, memory allocations, locks, context switches, 
 
 ## Instructions for use
    1. Take the engine from the latest release with the `ReleaseTracyProfiler` configuration OR build it yourself with uncommented Tracy preprocessors in the `Engine_properties.props` and `Engine_lib_properties.props` files.
-   2. Download the Tracy Profiler via this [link](https://github.com/wolfpld/tracy/releases/latest).
+   2. Download the Tracy Profiler via this [link](https://github.com/OGSR/OGSR-Engine/releases/download/3.431/tracy-profiler-AVX.exe).
    3. Run the engine and tracy-profiler.exe.
    4. The engine process will be highlighted in tracy-profiler.exe, wait and soon the profiler will start.
 

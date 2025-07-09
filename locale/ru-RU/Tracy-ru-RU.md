@@ -10,7 +10,7 @@ Tracy поддерживает профилирование CPU, GPU, выдел
 
 ## Инструкция по использованию
    1. Возьмите движок из последнего релиза с конфигурацией `ReleaseTracyProfiler` ИЛИ соберите самостоятельно, раскомментировав препроцессоры Tracy в файлах `Engine_properties.props` и `Engine_lib_properties.props`.
-   2. Скачайте Tracy Profiler по данной [ссылке](https://github.com/wolfpld/tracy/releases/latest).
+   2. Скачайте Tracy Profiler по данной [ссылке](https://github.com/OGSR/OGSR-Engine/releases/download/3.431/tracy-profiler-AVX.exe).
    3. Запустите движок и tracy-profiler.exe.
    4. В tracy-profiler.exe подсветится процесс движка, ожидаем и вскоре запустится профайлер.
 
