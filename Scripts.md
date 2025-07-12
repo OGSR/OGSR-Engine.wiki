@@ -286,7 +286,7 @@ getFS():w_close(file)
 ```
 
 # Other
-* Added script exports from **X-Ray Extensions**. There is no sense to document them here, because there are too many of them. It is better to see all exports either in sources or in [**lua_help**](https://github.com/OGSR/OGSR-Engine/wiki/lua_help).
+* Added script exports from **X-Ray Extensions**. There is no sense to document them here, because there are too many of them. It is better to see all exports either in sources or in lua_help.
 * Other exports, added in OGSR Engine:
 ```lua
 
