@@ -23,6 +23,13 @@ movement_layer_5  = movement\newrunreload.anm, 1,   0.15
 ```
 
 # Aiming
+* Support for CoP-style textured scopes when `scope_texture` points to a structure in `scopes.xml`. Globally enabled in `[features]`:
+```ini
+; Support for CoP-style textured scopes when scope_texture points to a structure in scopes.xml
+; Support extended as wpn_crosshair_fallback, which will be used for all scopes not found in scopes.xml
+; For specific scopes, fallback can be disabled via wpn_crosshair_fallback = false in the scope or weapon section
+cop_style_scope_texture = true
+```
 * Support for autostretchable aiming reticles for any screen resolution (from OGSE). Enabled in `[features]` section:
 ```ini
 ; Enable autostretchable reticles. For this option, the reticle textures must have a resolution of 1600x1000 (or any other resolution with the same ratio?).

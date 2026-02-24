@@ -1,6 +1,11 @@
 
 # Language switching support
-Use the `g_language` command to switch the language. You can add a setting to the menu and switch the language before the level is loaded. Switching only affects texts. Fonts, sounds, etc. - are not changed. Languages are specified here:
+Use the `g_language` command to switch the language. You can add a setting to the menu and switch the language before the level is loaded. Switching only affects texts. Fonts, sounds, etc. - are not changed. Languages are specified in the `string_table` section.
+
+When the game is first launched, the language may be automatically set to the desired one depending on the user's operating system language. For this to work correctly, languages must be named in the `ISO-639-2` format (the first three letters of the language, for example, `rus`, `eng`, `ukr`). See [here](https://en.wikipedia.org/wiki/List_of_ISO_639-2_codes) for language names in this format.
+
+If the desired language is not available, the first one in the list will be set.
+
 ```ini
 [string_table]
 language = rus, ukr, eng
@@ -193,6 +198,7 @@ By enabling the `as_is=“1”` attribute in the config, GUI elements will read 
 * Also added `autocalc` attribute (0 or 1) for drag-drop items to control the auto-calculation of the size and number of cells. Inventory icons are auto-scaled downward if necessary to fit the number of cells in the drag-drop list as specified in its config. The dragdrop sheet is pre-filled with additional cells in width or height, until it is completely filled, if there is still free space after applying the above manipulations. The size of cells is regulated by the new attribute `cell_size` (default 50), the old attributes `cell_width`, `cell_height` are not used.
 
 # Other
+* **Added the ability to reload the UI without restarting the game using the console command `ui_reload`** You can edit XML files in gamedata and see the changes immediately.
 * **Added ability for scripts to get `CUIButton` from `CUIWindow` ** Allows to do like this:
 ```lua
 -- In this case, an accelerator is assigned to the button to exit the inventory.
@@ -222,6 +228,7 @@ function actor_binder:level_changer_action( obj, wnd )
   )
 end
 ```
+* Added support for separate `ui.xml` files for ultra-wide monitors. If an ultra-wide monitor is detected, `_21.xml` will be searched for. If not found, `_16.xml` will be used, as before.
 * Fixed memory leak in `m_callbacks`. When a window is destroyed, all callbacks to it will also be cleared. Previously this did not happen, which caused a memory leak. You can also clear them by yourself by using `ClearCallbacks()` function.
 * Added CoP format support for `texture_desc` texture description files. They are more convenient because you can describe a lot of textures in one file. Also autoload descriptions in the path `ui\textures_descr\*.xml`.
 * Added smooth scroll in ui.
