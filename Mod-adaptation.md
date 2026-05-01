@@ -1,5 +1,8 @@
 **Here are the main problems that can be encountered when adapting mods, as well as the edits that need to be made for various elements to work.**
 
+# Weather
+### Beginning with version **2.1.414**, we highly recommend using the [**Atmospherics 2.69 RC6.5 OGSR Edition**](https://drive.google.com/file/d/1wwzxPmJNXStUDelBtzaOUDWOmIn7dDjh/view?usp=sharing) weather pack, which was created specifically for the shaders we use. ShOC weather will work, but its correct display with the new shaders is not guaranteed.
+
 # Scripts
 * You have to replace it in the scripts:
 ```lua
@@ -195,4 +198,3 @@ r_pnv_alfa_vignete -- Vignette edge transparency.
 * Remove multiplayer code from menu scripts, since there is no multiplayer in this engine. 
 * It is recommended to use the menu scripts that come with the engine, because they corrected memory leaks, removed freezes, added options for new graphics settings and more.
 * If functions/callbacks etc. from X-Ray Extensions are used, they will have to be adapted/replaced with analogs from that engine. You can find a lot of examples [here](https://github.com/dsh2dsh/op2ogse) and [here](https://github.com/OGSR/OGSR_GA_Resources).
-* Beginning from **2.1.414** version we are recommending to use COP weather, [**this**](https://drive.google.com/file/d/1o5IDArphUvTAsW4WSQ8uffhT3XtOpdsu/view?usp=sharing) for example or any other. SoC weather will work, but its correct display on the new shaders is not guaranteed.
