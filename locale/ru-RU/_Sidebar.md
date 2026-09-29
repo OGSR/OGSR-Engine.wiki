@@ -2,10 +2,9 @@
 
 ## Общее
 
-* ### **[>> Адаптация модов <<](https://github.com/OGSR/OGSR-Engine/wiki/Mod-adaptation-ru-RU)**
-* **[Terrain Parallax](https://github.com/OGSR/OGSR-Engine/wiki/Terrain-Parallax-ru-RU)**
-* **[Peak Volumetric](https://github.com/OGSR/OGSR-Engine/wiki/Volumetric-ru-RU)**
-* **[xrCompress](https://github.com/OGSR/OGSR-Engine/wiki/xrCompress-ru-RU)**
+* ### [>> Адаптация модов <<](https://github.com/OGSR/OGSR-Engine/wiki/Mod-adaptation-ru-RU)
+* #### [Terrain Parallax](https://github.com/OGSR/OGSR-Engine/wiki/Terrain-Parallax-ru-RU)
+* #### [Peak Volumetric](https://github.com/OGSR/OGSR-Engine/wiki/Volumetric-ru-RU)
 
 ## Подробный список изменений
 * **[Движок](https://github.com/OGSR/OGSR-Engine/wiki/Engine-ru-RU)**
@@ -21,5 +20,5 @@
 * **[UI](https://github.com/OGSR/OGSR-Engine/wiki/UI-ru-RU)**
 * **[Оружие](https://github.com/OGSR/OGSR-Engine/wiki/Weapons-ru-RU)**
 
-
-
+## Прочее
+* **[xrCompress](https://github.com/OGSR/OGSR-Engine/wiki/xrCompress-ru-RU)**
