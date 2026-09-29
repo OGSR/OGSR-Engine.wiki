@@ -27,8 +27,10 @@ language = rus, ukr, eng
   <snd_drop_item>interface\inv_drop</snd_drop_item>
   <snd_detach_addon>interface\inv_detach_addon</snd_detach_addon>
   <snd_item_use>interface\inv_slot</snd_item_use>
+  <snd_unload_wpn>interface\inv_wpn_unload</snd_unload_wpn>
  </action_sounds>
 ```
+* Звук разрядки оружия `snd_unload_wpn` добавлен так же и для инвентаря.
 
 # Шрифты
 * **Переделана система шрифтов и парсер текста для корректной поддержки `UTF-8`. Шрифты с поддержкой `UTF-8` можно генерировать используя [**Fonts_generator**](https://github.com/OGSR/Fonts_generator/releases/latest). Обратная совместимость с `ANSI`-символами, детект `UTF-8 BOM` и прочие нюансы учтены.**
