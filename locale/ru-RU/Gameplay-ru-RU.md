@@ -257,26 +257,9 @@ detect_actor_radiation = true
 * Новые параметры для конфигов аномалий:
 ```ini
 idle_light_shadow = true ; Включить тень для idle_light, по умолчанию - включено
-
-light_volumetric_enable			= true
-light_volumetric_intensity		= 0.25
-light_volumetric_distance		= 1.0
-
-idle_light_volumetric_enable		= true
-idle_light_volumetric_intensity		= 0.25
-idle_light_volumetric_distance		= 1.0
-
 ignore_any = false ; Для игнорирования вообще всего, что попало в радиус действия аномалии. Можно использовать, например, для костров.
 blowout_light_shadow = false ;Отключить тень от света активированной аномалии.
 DestroyAfterBlowout = true ;Так можно удалить мины после их взрыва. Мины же на классе аномалий сделаны.
-```
-* Для фонарика можно включить объемный свет. Пример настроек:
-```ini
-[torch_definition]
-volumetric_enabled   = true
-volumetric_for_actor = false ;Чтобы для актора объёмный свет можно было отключить, т.к. он только у НПС красиво выглядит.
-volumetric_intensity = 0.25
-volumetric_distance  = 1.0
 ```
 * Добавил поддержку `use_ai_locations = true/false` в секции предмета. Пример:
 ```ini
