@@ -43,7 +43,7 @@ local ssfx_parallax_setup = {
 
 function terrain_offset() --эту функцию надо вызвать при переходе на локацию, можно из функции `actor_binder:net_spawn` например.
     local setup = ssfx_parallax_setup[level.name()]
-    if (setup) then
+    if setup then
         cmd("ssfx_terrain_offset " .. string.format("%f, %f, %f, %f", unpack(setup)))
     else
         cmd("ssfx_terrain_offset 0, 0, 0, 0")
@@ -58,5 +58,5 @@ end
 ![ss_admin_2025-12-29_18-33-20-l10_radar](https://github.com/user-attachments/assets/f051271f-634b-4504-996b-a0b23b2740ec)
 ![ss_admin_2025-12-18_16-24-30-l12_stancia](https://github.com/user-attachments/assets/181f50d1-12f8-42e0-ade2-9de2ad92b97b)
 
-* Начиная с версии `3.592` добавлены улучшения в шейдеры террейна: теперь поверх параллаксных луж во вмятинах, могут рендериться большие лужи которые генерируются автоматически. Так вид луж стал разнообразнее:
+* **Начиная с версии `3.592` добавлены улучшения в шейдеры террейна:** теперь поверх параллаксных луж во вмятинах, могут рендериться большие лужи которые генерируются автоматически. Так вид луж стал разнообразнее:
 ![1211212](https://github.com/user-attachments/assets/b49ac6b6-1be1-4ee2-af3b-6be9318a520a)
