@@ -815,4 +815,6 @@ function is_actor_looking_to_pos( pos, radius )
 end
 --К примеру проверка, смотрит ли актор в область с радиусом 0.5 от object:position()
 local looking = is_actor_looking_to_pos( object:position(), 0.5 )
+
+-- Экспортированы в скрипты методы `ini_file:append_section(sect_name)` для добавления новой секции в файл, и `ini_file:save_ini()` для сохранения файла на диск.
 ```
