@@ -803,9 +803,8 @@ local snd = sound_object(path, 0, sound_object.music)
 -- Новые скриптовые методы для класса ламп:
 local lamp = self.object:get_hanging_lamp()
 lamp:set_volumetric( true )
-lamp:set_volumetric_quality( 0.9 )
-lamp:set_volumetric_intensity( 0.05 )
-lamp:set_volumetric_distance( 0.3 )
+lamp:set_volumetric_intensity( 0.25 )
+lamp:set_volumetric_distance( 1.0 )
 
 -- Расширен класс скриптовых партиклов. Добавлены методы `set_position`, `set_direction`, `set_orientation`, `last_position` из Anomaly и добавлена возможность играть партиклы в худовом режиме: `:play(true)` / `:play_at_pos(pos, true)`.
 
