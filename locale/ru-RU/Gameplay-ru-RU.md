@@ -259,14 +259,12 @@ detect_actor_radiation = true
 idle_light_shadow = true ; Включить тень для idle_light, по умолчанию - включено
 
 light_volumetric_enable			= true
-light_volumetric_quality		= 0.9
-light_volumetric_intensity		= 0.05
-light_volumetric_distance		= 0.3
+light_volumetric_intensity		= 0.25
+light_volumetric_distance		= 1.0
 
 idle_light_volumetric_enable		= true
-idle_light_volumetric_quality		= 0.9
-idle_light_volumetric_intensity		= 0.05
-idle_light_volumetric_distance		= 0.4
+idle_light_volumetric_intensity		= 0.25
+idle_light_volumetric_distance		= 1.0
 
 ignore_any = false ; Для игнорирования вообще всего, что попало в радиус действия аномалии. Можно использовать, например, для костров.
 blowout_light_shadow = false ;Отключить тень от света активированной аномалии.
@@ -277,9 +275,8 @@ DestroyAfterBlowout = true ;Так можно удалить мины после
 [torch_definition]
 volumetric_enabled   = true
 volumetric_for_actor = false ;Чтобы для актора объёмный свет можно было отключить, т.к. он только у НПС красиво выглядит.
-volumetric_quality   = 1.0
-volumetric_intensity = 0.15
-volumetric_distance  = 0.45
+volumetric_intensity = 0.25
+volumetric_distance  = 1.0
 ```
 * Добавил поддержку `use_ai_locations = true/false` в секции предмета. Пример:
 ```ini
