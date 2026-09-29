@@ -15,7 +15,6 @@
 * Ускорение загрузки игры - добавлена асинхронная загрузка формы объектов и кэш шейдеров в новом виде.
 
 # Рендер
-* **[Добавлена поддержка Terrain Parallax из SSS](https://github.com/OGSR/OGSR-Engine/wiki/Terrain-Parallax-ru-RU)**
 * **Побеждена многолетняя проблема с солнцем на старых локациях!**
 Эта проблема появилась более 10 лет назад, когда впервые появилась возможность включить правильные тени от солнца.
 Суть проблемы была в том, что солнце, когда находится низко по отношению к горизонту, светит сквозь землю в бункере Сидоровича, сквозь стены в Баре, сквозь холмы на Свалке и тд и тп. **Нам удалось исправить это, поправив рендер теней. Теперь солнце светит правильно и правки локаций не требуются.** **Для управления добавлена консольная команда `r_smap_2side` (по умолчанию ВКЛ). Если вы используете современные локации, в которых нету проблем с солнцем - лучше выключить это.**
@@ -54,6 +53,7 @@ r2_disable_static_tree_progressive
 * Адаптирован **[Screen Space Shaders addon](https://www.moddb.com/mods/stalker-anomaly/addons/screen-space-shaders)**.
   * Отражения на воде (SSR)
   * Лужи на террейне
+  * [**Terrain Parallax + лужи**](https://github.com/OGSR/OGSR-Engine/wiki/Terrain-Parallax-ru-RU)
   * Parallax Occlusion Mapping для стен
   * Оптимизированные тени от травы
   * DOF
@@ -61,18 +61,11 @@ r2_disable_static_tree_progressive
   * Bloom
   * Различные исправления
 * Адаптирован **[ENHANCED SHADERS (PBR) + Enhanced Color Grading](https://www.moddb.com/mods/stalker-anomaly/addons/enhanced-shaders-and-color-grading-for-151)**
+* Добавлен [**Peak Volumetric**](https://github.com/OGSR/OGSR-Engine/wiki/Volumetric-ru-RU)
 * Добавлены следующие виды Ambient Occlusion: **SSDO**, **GTAO**.
 * Добавлены новые типы солнечных лучей: **Volumetric**, **Screen Space** (**OGSE**) и **Screen Space** (**mrmnwar**), комбинированные виды (**Volumetric + Screen Space**).
 * Реализованы шейдерные флары от солнца. Шейдерные флары учитывают цвет солнца из настроек погоды. Включаются командой `r_lens_flare`. 
 * Старые флары можно включить консолькой `r_lens_flare_mode old_style_flare`, если они кому-то нужны.
-* **Добавлен новый объёмный свет - Peak Volumetric shader by @LVutner**
-Оптимальные настройки для любых источников света: `volumetric_intensity 0.2`, `volumetric_distance 1`.
-Можно аномалиям, у которых включен idle_light, прописать в конфиги:
-```ini
-idle_light_volumetric_enable             = true
-idle_light_volumetric_intensity          = 0.25
-idle_light_volumetric_distance           = 1
-```
 * Управление шейдерными макросами `USE_ACES`, `SSFX_SHADOWS`, `SSFX_SSS` перенесено в движок, теперь их можно переключать из консоли: `ssfx_use_aces`, `ssfx_shadows_enable`, `ssfx_sss_enable`.
 * Добавлена консольная команда `ssfx_inter_branches`, чтобы отключать отдельно от травы взаимодействие актора / нпс с кустами / ветками. По умолчанию - выкл для экономии fps.
 * По умолчанию поддержка бампов для травы отключена. Если у вас трава с бампами и вы понимаете, для чего они вам нужны, заменяйте шейдеры с папки `_bumped_grass`. Там оставлена версия шейдеров с поддержкой бампов
