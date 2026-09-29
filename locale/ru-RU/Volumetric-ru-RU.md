@@ -15,7 +15,7 @@ idle_light_volumetric = true
 idle_light_volumetric_intensity = 0.25
 idle_light_volumetric_distance  = 1
 ```
-* Для фонариков можно включить волюметрик `configs\models\objects\light_night.ltx` и в других конфигах фонариков (если они есть)
+* Для фонариков НПС можно включить волюметрик `configs\models\objects\light_night.ltx` и в других конфигах фонариков (если они есть)
 ```ini
 [torch_definition]
 ...
