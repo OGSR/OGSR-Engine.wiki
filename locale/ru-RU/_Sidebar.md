@@ -3,6 +3,7 @@
 ## Общее
 
 * ### **[>> Адаптация модов <<](https://github.com/OGSR/OGSR-Engine/wiki/Mod-adaptation-ru-RU)**
+* **[Terrain Parallax](https://github.com/OGSR/OGSR-Engine/wiki/Terrain-Parallax-ru-RU)**
 * **[xrCompress](https://github.com/OGSR/OGSR-Engine/wiki/xrCompress-ru-RU)**
 
 ## Подробный список изменений
