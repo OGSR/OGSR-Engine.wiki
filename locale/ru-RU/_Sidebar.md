@@ -1,7 +1,7 @@
 #  | **[English](https://github.com/OGSR/OGSR-Engine/wiki/Home)** | **Русский** |
 
 ## Общее
-* #### [>> Адаптация модов <<](https://github.com/OGSR/OGSR-Engine/wiki/Mod-adaptation-ru-RU)
+* ### [>> Адаптация модов <<](https://github.com/OGSR/OGSR-Engine/wiki/Mod-adaptation-ru-RU)
 * #### [Terrain Parallax](https://github.com/OGSR/OGSR-Engine/wiki/Terrain-Parallax-ru-RU)
 * #### [Peak Volumetric](https://github.com/OGSR/OGSR-Engine/wiki/Volumetric-ru-RU)
 
