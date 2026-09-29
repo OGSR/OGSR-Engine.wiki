@@ -56,6 +56,15 @@ r2_disable_static_tree_progressive
 * Добавлены новые типы солнечных лучей: **Volumetric**, **Screen Space** (**OGSE**) и **Screen Space** (**mrmnwar**), комбинированные виды (**Volumetric + Screen Space**).
 * Реализованы шейдерные флары от солнца. Шейдерные флары учитывают цвет солнца из настроек погоды. Включаются командой `r_lens_flare`. 
 * Ввиду наличия шейдерных флар, текстурные флары были отключены.
+* **Добавлен новый объёмный свет - Peak Volumetric shader by @LVutner**
+Оптимальные настройки для любых источников света: `volumetric_intensity 0.2`, `volumetric_distance 1`.
+Можно аномалиям, у которых включен idle_light, прописать в конфиги:
+```ini
+idle_light_volumetric_enable             = true
+idle_light_volumetric_intensity          = 0.25
+idle_light_volumetric_distance           = 1
+```
+* Управление шейдерными макросами `USE_ACES`, `SSFX_SHADOWS`, `SSFX_SSS` перенесено в движок, теперь их можно переключать из консоли: `ssfx_use_aces`, `ssfx_shadows_enable`, `ssfx_sss_enable`.
 
 # Звук
 * Звуковой движок OpenAL 3D на базе библиотеки [**OpenAL Soft**](https://github.com/kcat/openal-soft).
