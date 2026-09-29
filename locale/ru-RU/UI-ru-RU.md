@@ -277,3 +277,7 @@ if o then
      end
 end
 ```
+* Добавлена возможность менять музыку в меню из скрипта. Например в `ui_main_menu.script` как то так:
+```lua
+self.shniaga:SetMusic("music\\ogsm_music")
+```
