@@ -8,6 +8,7 @@
 
 ## Подробный список изменений
 * **[Движок](https://github.com/OGSR/OGSR-Engine/wiki/Engine-ru-RU)**
+  * [ImGui](https://github.com/OGSR/OGSR-Engine/wiki/ImGui-ru-RU)
   * [Tracy](https://github.com/OGSR/OGSR-Engine/wiki/Tracy-ru-RU)
   * [RenderDoc](https://github.com/OGSR/OGSR-Engine/wiki/RenderDoc-ru-RU)
   * [ASAN](https://github.com/OGSR/OGSR-Engine/wiki/ASAN-ru-RU)
