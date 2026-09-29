@@ -24,3 +24,8 @@ volumetric_for_actor = false ;Чтобы для актора объёмный с
 volumetric_intensity = 0.20
 volumetric_distance  = 1.0
 ```
+* Начиная с версии `3.589` любые лампочки - споты принудительно бросают тени и поддерживают Volumetric (он для них включен по умолчанию). Так сразу сильно лучше начинают выглядеть крутящиеся лампочки, например:
+
+![1298911212](https://github.com/user-attachments/assets/13d53802-97db-4381-ab4b-5df81edd7d6b)
+![1298919212](https://github.com/user-attachments/assets/e90be762-3f62-4a43-a2b2-b72e08cd1858)
+![1298519212](https://github.com/user-attachments/assets/bb427636-1701-41c7-8500-55070000d335)
