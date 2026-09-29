@@ -817,4 +817,6 @@ end
 local looking = is_actor_looking_to_pos( object:position(), 0.5 )
 
 -- Экспортированы в скрипты методы `ini_file:append_section(sect_name)` для добавления новой секции в файл, и `ini_file:save_ini()` для сохранения файла на диск.
+
+-- Добавлен скриптовый метод `ini:iterate_lines(section, function(id, value))`
 ```
