@@ -1,5 +1,5 @@
 
-![](https://github.com/user-attachments/assets/569cfc6b-7407-4988-9acc-4bba1d4d13e7)
+![](https://raw.githubusercontent.com/OGSR/OGSR-Engine/8303ff0c78967c98ba3ca9b705f794ecf852c7fb/ogsr_engine/xr_3da/ui_splash3.png)
 
 # Главная
 
