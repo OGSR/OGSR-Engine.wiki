@@ -1,7 +1,7 @@
 **Here are the main problems that can be encountered when adapting mods, as well as the edits that need to be made for various elements to work.**
 
 # Weather
-### Beginning with version **2.1.414**, we highly recommend using the [**Atmospherics 2.69 RC7.1 OGSR Edition**](https://github.com/OGSR/OGSR_Releases/releases/tag/Atmos) weather pack, which was created specifically for the shaders we use. ShOC weather will work, but its correct display with the new shaders is not guaranteed.
+### Beginning with version **2.1.414**, we highly recommend using the [**>> Atmospherics 2.69 RC7.1 OGSR Edition <<**](https://github.com/OGSR/OGSR_Releases/releases/tag/Atmos) weather pack, which was created specifically for the shaders we use. ShOC weather will work, but its correct display with the new shaders is not guaranteed.
 
 # Scripts
 * You have to replace it in the scripts:
