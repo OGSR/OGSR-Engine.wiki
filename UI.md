@@ -10,6 +10,8 @@ If the desired language is not available, the first one in the list will be set.
 [string_table]
 language = rus, ukr, eng
 ```
+* Localizations may load archives with files needed for the locale (for example, textures & sounds, but the archive may contain anything). The archive must be placed at `game_folder\languages\locale_name(same as in configs\text\)`
+Archives don't get switched immediately. When the user switches languages, you need to show a window with a warning to restart the game. (Besides, not all the text is switched, so you'll need to restart the game in any case)
 
 # Sound support in `talk.xml` and `carbody_new.xml`
 `talk.xml`:
